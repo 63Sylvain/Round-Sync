@@ -7,4 +7,9 @@
         android:title="@string/hidden_remotes"
         app:showAsAction="never" />
 
+    <item
+        android:id="@+id/action_edit_rclone_conf"
+        android:title="@string/edit_rclone_config"
+        app:showAsAction="never" />
+
 </menu>

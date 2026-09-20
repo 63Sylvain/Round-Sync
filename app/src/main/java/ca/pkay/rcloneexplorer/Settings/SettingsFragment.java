@@ -12,6 +12,7 @@ import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import ca.pkay.rcloneexplorer.Activities.ConfigEditorActivity;
 import ca.pkay.rcloneexplorer.Activities.MainActivity;
 import ca.pkay.rcloneexplorer.R;
 
@@ -83,6 +84,10 @@ public class SettingsFragment extends Fragment {
 
         view.findViewById(R.id.importSettings).setOnClickListener(v -> startActivity(getImportIntent()));
         view.findViewById(R.id.exportSettings).setOnClickListener(v -> startActivity(getExportIntent()));
+        view.findViewById(R.id.editConfigSettings).setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), ConfigEditorActivity.class);
+            startActivity(intent);
+        });
     }
 
     private Intent getImportIntent() {

@@ -26,5 +26,26 @@
     <string name="drive_chunk_size_32m">32 Mo</string>
     <string name="drive_chunk_size_64m">64 Mo (Recommandé - Rapide)</string>
     <string name="drive_chunk_size_128m">128 Mo (Ultra rapide)</string>
+    <string name="edit_rclone_config">Afficher / Modifier rclone.conf</string>
+    <string name="edit_rclone_config_desc">Consulter, copier ou modifier directement le fichier de configuration</string>
+    <string name="title_activity_config_editor">rclone.conf</string>
+    <string name="config_editor_save">Enregistrer</string>
+    <string name="config_editor_copy">Copier</string>
+    <string name="config_editor_share">Partager</string>
+    <string name="config_editor_restore_backup">Restaurer la sauvegarde (.bak)</string>
+    <string name="config_editor_unsaved_dialog_title">Modifications non enregistrées</string>
+    <string name="config_editor_unsaved_dialog_message">Vous avez des modifications non enregistrées. Voulez-vous enregistrer avant de quitter ?</string>
+    <string name="config_editor_save_and_exit">Enregistrer et quitter</string>
+    <string name="config_editor_discard">Ignorer</string>
+    <string name="config_editor_invalid_syntax_title">Syntaxe de configuration invalide</string>
+    <string name="config_editor_invalid_syntax_message">rclone n\'a pas pu valider cette configuration. L\'enregistrement d\'une configuration invalide peut entraîner des dysfonctionnements. Voulez-vous enregistrer quand même ?</string>
+    <string name="config_editor_save_anyway">Enregistrer quand même</string>
+    <string name="config_editor_keep_editing">Continuer l\'édition</string>
+    <string name="config_copied_to_clipboard">Configuration copiée dans le presse-papier</string>
+    <string name="config_saved_success">rclone.conf enregistré avec succès</string>
+    <string name="config_backup_restored_success">Sauvegarde restaurée avec succès</string>
+    <string name="config_backup_not_found">Aucun fichier de sauvegarde trouvé</string>
+    <string name="config_save_error">Erreur lors de l\'enregistrement de rclone.conf</string>
+    <string name="config_editor_stats">%1$d lignes | %2$d caractères</string>
 </resources>
 

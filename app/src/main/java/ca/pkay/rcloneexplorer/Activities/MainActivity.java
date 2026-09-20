@@ -101,6 +101,7 @@ public class MainActivity extends AppCompatActivity
     private static final int REQUEST_PERMISSION_CODE_POST_NOTIFICATIONS = 63;
     private static final int SETTINGS_CODE = 71; // code when coming back from settings
     private static final int WRITE_REQUEST_CODE = 81; // code when exporting config
+    private static final int CONFIG_EDITOR_CODE = 91; // code when returning from config editor
     private final String FILE_EXPLORER_FRAGMENT_TAG = "ca.pkay.rcexplorer.MAIN_ACTIVITY_FILE_EXPLORER_TAG";
     private NavigationView navigationView;
     private DrawerLayout drawer;
@@ -204,6 +205,12 @@ public class MainActivity extends AppCompatActivity
             startConfigExportFlow();
         }
 
+        findViewById(R.id.navEditConfig).setOnClickListener(v -> {
+            drawer.closeDrawer(GravityCompat.START);
+            Intent editConfigIntent = new Intent(this, ConfigEditorActivity.class);
+            tryStartActivityForResult(this, editConfigIntent, CONFIG_EDITOR_CODE);
+        });
+
         findViewById(R.id.navAbout).setOnClickListener(v -> {
             Intent aboutIntent = new Intent(this, AboutActivity.class);
             startActivity(aboutIntent);
@@ -284,6 +291,11 @@ public class MainActivity extends AppCompatActivity
                     Toasty.error(this, getString(R.string.error_exporting_config_file), Toast.LENGTH_SHORT, true).show();
                 }
             }
+        } else if (requestCode == CONFIG_EDITOR_CODE && resultCode == RESULT_OK) {
+            if (fragment instanceof RemotesFragment) {
+                startRemotesFragment();
+            }
+            pinRemotesToDrawer();
         } else if (requestCode == FileExplorerFragment.STREAMING_INTENT_RESULT) {
             Intent serveIntent = new Intent(this, StreamingService.class);
             context.stopService(serveIntent);
@@ -375,6 +387,7 @@ public class MainActivity extends AppCompatActivity
                 break;
             case R.id.nav_import:
             case R.id.nav_export:
+            case R.id.nav_edit_config:
                 SharedPreferencesUtil.Companion.setLastOpenFragment(this, R.id.nav_remotes);
                 break;
         }
@@ -401,6 +414,10 @@ public class MainActivity extends AppCompatActivity
                 break;
             case R.id.nav_permissions:
                 startPermissionFragment();
+                break;
+            case R.id.nav_edit_config:
+                Intent editConfigIntent = new Intent(this, ConfigEditorActivity.class);
+                tryStartActivityForResult(this, editConfigIntent, CONFIG_EDITOR_CODE);
                 break;
         }
     }

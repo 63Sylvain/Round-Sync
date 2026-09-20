@@ -1631,6 +1631,105 @@ public class Rclone {
         return true;
     }
 
+    public String getRcloneConfPath() {
+        return rcloneConf;
+    }
+
+    public String getRcloneConfContent() throws IOException {
+        File file = new File(rcloneConf);
+        if (!file.exists()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
+            char[] buffer = new char[4096];
+            int numRead;
+            while ((numRead = reader.read(buffer)) > 0) {
+                sb.append(buffer, 0, numRead);
+            }
+        }
+        return sb.toString();
+    }
+
+    public boolean hasConfigBackup() {
+        File backup = new File(rcloneConf + ".bak");
+        return backup.exists() && backup.length() > 0;
+    }
+
+    private void backupCurrentConfig() {
+        File current = new File(rcloneConf);
+        if (current.exists()) {
+            File backup = new File(rcloneConf + ".bak");
+            try (InputStream in = new FileInputStream(current);
+                 OutputStream out = new FileOutputStream(backup)) {
+                byte[] buffer = new byte[4096];
+                int len;
+                while ((len = in.read(buffer)) > 0) {
+                    out.write(buffer, 0, len);
+                }
+            } catch (IOException e) {
+                FLog.e(TAG, "Failed to backup rclone.conf", e);
+            }
+        }
+    }
+
+    public boolean restoreConfigBackup() throws IOException {
+        File backup = new File(rcloneConf + ".bak");
+        if (!backup.exists()) {
+            return false;
+        }
+        File current = new File(rcloneConf);
+        try (InputStream in = new FileInputStream(backup);
+             OutputStream out = new FileOutputStream(current)) {
+            byte[] buffer = new byte[4096];
+            int len;
+            while ((len = in.read(buffer)) > 0) {
+                out.write(buffer, 0, len);
+            }
+        }
+        return true;
+    }
+
+    public boolean saveRcloneConfContent(String content) throws IOException {
+        File tempFile = new File(rcloneConf + "-tmp");
+        try (OutputStream out = new FileOutputStream(tempFile)) {
+            out.write(content.getBytes(StandardCharsets.UTF_8));
+        }
+
+        if (isValidConfig(tempFile.getAbsolutePath())) {
+            backupCurrentConfig();
+            File current = new File(rcloneConf);
+            if (current.exists()) {
+                current.delete();
+            }
+            if (!tempFile.renameTo(current)) {
+                try (InputStream in = new FileInputStream(tempFile);
+                     OutputStream out = new FileOutputStream(current)) {
+                    byte[] buffer = new byte[4096];
+                    int len;
+                    while ((len = in.read(buffer)) > 0) {
+                        out.write(buffer, 0, len);
+                    }
+                }
+                tempFile.delete();
+            }
+            return true;
+        }
+        return false;
+    }
+
+    public void forceSaveRcloneConfContent(String content) throws IOException {
+        backupCurrentConfig();
+        File current = new File(rcloneConf);
+        try (OutputStream out = new FileOutputStream(current)) {
+            out.write(content.getBytes(StandardCharsets.UTF_8));
+        }
+        File tempFile = new File(rcloneConf + "-tmp");
+        if (tempFile.exists()) {
+            tempFile.delete();
+        }
+    }
+
     public void exportConfigFile(Uri uri) throws IOException {
         File configFile = new File(rcloneConf);
         Uri config = Uri.fromFile(configFile);

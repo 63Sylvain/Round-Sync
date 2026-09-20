@@ -648,5 +648,26 @@
     <string name="drive_chunk_size_32m">32 MB</string>
     <string name="drive_chunk_size_64m">64 MB (Recommended - Fast)</string>
     <string name="drive_chunk_size_128m">128 MB (Ultra fast)</string>
+    <string name="edit_rclone_config">View &amp; edit rclone.conf</string>
+    <string name="edit_rclone_config_desc">Inspect, copy, or directly edit configuration keys</string>
+    <string name="title_activity_config_editor">rclone.conf</string>
+    <string name="config_editor_save">Save</string>
+    <string name="config_editor_copy">Copy</string>
+    <string name="config_editor_share">Share</string>
+    <string name="config_editor_restore_backup">Restore backup (.bak)</string>
+    <string name="config_editor_unsaved_dialog_title">Unsaved changes</string>
+    <string name="config_editor_unsaved_dialog_message">You have unsaved changes. Do you want to save before leaving?</string>
+    <string name="config_editor_save_and_exit">Save and exit</string>
+    <string name="config_editor_discard">Discard</string>
+    <string name="config_editor_invalid_syntax_title">Invalid configuration syntax</string>
+    <string name="config_editor_invalid_syntax_message">rclone could not validate this configuration. Saving an invalid config may cause remotes to fail. Do you want to save anyway?</string>
+    <string name="config_editor_save_anyway">Save anyway</string>
+    <string name="config_editor_keep_editing">Keep editing</string>
+    <string name="config_copied_to_clipboard">Configuration copied to clipboard</string>
+    <string name="config_saved_success">rclone.conf saved successfully</string>
+    <string name="config_backup_restored_success">Backup restored successfully</string>
+    <string name="config_backup_not_found">No backup file found</string>
+    <string name="config_save_error">Error saving rclone.conf</string>
+    <string name="config_editor_stats">%1$d lines | %2$d characters</string>
 </resources>
 

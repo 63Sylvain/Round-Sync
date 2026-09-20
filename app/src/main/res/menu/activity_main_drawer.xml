@@ -66,6 +66,11 @@
                     android:title="@string/export_rclone_config" />
 
                 <item
+                    android:id="@+id/nav_edit_config"
+                    android:icon="@drawable/ic_edit"
+                    android:title="@string/edit_rclone_config" />
+
+                <item
                     android:id="@+id/nav_settings"
                     android:checkable="false"
                     android:icon="@drawable/ic_twotone_settings_24"

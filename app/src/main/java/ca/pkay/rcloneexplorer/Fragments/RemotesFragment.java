@@ -3,6 +3,8 @@ package ca.pkay.rcloneexplorer.Fragments;
 import static ca.pkay.rcloneexplorer.RemoteConfig.RemoteConfig.CONFIG_EDIT_CODE;
 import static ca.pkay.rcloneexplorer.RemoteConfig.RemoteConfig.CONFIG_EDIT_TARGET;
 
+import ca.pkay.rcloneexplorer.Activities.ConfigEditorActivity;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
@@ -199,6 +201,10 @@ public class RemotesFragment extends Fragment implements RemotesRecyclerViewAdap
         switch (item.getItemId()) {
             case R.id.action_hidden_remotes:
                 showHiddenRemotesDialog();
+                return true;
+            case R.id.action_edit_rclone_conf:
+                Intent intent = new Intent(context, ConfigEditorActivity.class);
+                startActivityForResult(intent, CONFIG_RECREATE_REQ_CODE);
                 return true;
             default:
                 return super.onOptionsItemSelected(item);
